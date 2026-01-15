@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - Snap to Road Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="" disabled selected>navigate to example...</option>
+                    <option value="index.html">🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">getting started</div>
+            <ul class="nav-links">
+                <li><a href="#config-section" class="active"><span>🔑</span> authentication</a></li>
+                <li><a href="#setup"><span>⚡</span> initialization</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">snap examples</div>
+            <ul class="nav-links">
+                <li><a href="#ex-snap"><span>🛣️</span> snap to road</a></li>
+                <li><a href="#ex-speeding"><span>⚠️</span> speeding detection</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>snap to road guide</h1>
+            <p>match gps points to the road network and detect speeding violations.</p>
+        </section>
+
+        <!-- API Key Configuration -->
+        <section id="config-section" class="example-card"
+            style="border: 2px solid var(--primary); background: #f0f7ff;">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary);">authentication
+                        </h2>
+                        <p style="margin-bottom: 0; font-size: 0.9rem;">enter your cercalia api key to authorize sdk
+                            services.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex: 2; min-width: 350px;">
+                        <div class="input-item" style="flex: 1;">
+                            <input type="text" id="api-key" value="" placeholder="paste your api key here..."
+                                style="width: 100%; border-color: var(--primary); padding: 0.8rem 1rem; background: white;">
+                        </div>
+                        <button class="btn-run" onclick="updateConfig()" style="white-space: nowrap; padding: 0 2rem;">
+                            apply key
+                        </button>
+                    </div>
+                </div>
+                <div id="config-status"
+                    style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: lowercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+                    waiting for api key
+                </div>
+            </div>
+        </section>
+
+        <!-- Initialization Section -->
+        <section id="setup" class="setup-card">
+            <h2>service initialization</h2>
+            <div class="code-wrap">
+                <pre>// initialize the snap to road service
+const service = new CercaliaSDK.SnapToRoadService(CercaliaSDK.config.cercalia);</pre>
+            </div>
+        </section>
+
+        <!-- Example 1: Snap to Road -->
+        <section id="ex-snap" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">gps matching</span>
+                    <span class="badge badge-api">match()</span>
+                </div>
+                <h2>snap to road</h2>
+            </div>
+            <div class="card-body">
+                <p>match gps track points to the road network. track format: [lng,lat@compass,angle@@speed@@@attribute]
+                </p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> sample track points</h3>
+                    <div class="params-grid" style="grid-template-columns: 1fr;">
+                        <div class="input-item">
+                            <label>track data (json)</label>
+                            <textarea id="ex1-track" rows="6"
+                                style="width: 100%; font-family: var(--font-mono); font-size: 0.75rem;">[
+  { "coord": { "lng": 2.825850, "lat": 41.969279 }, "compass": 0, "angle": 45, "speed": 70, "attribute": "A" },
+  { "coord": { "lng": 2.822355, "lat": 41.965995 }, "compass": 0, "angle": 45, "speed": 10, "attribute": "A" },
+  { "coord": { "lng": 2.828963, "lat": 41.968589 }, "compass": 0, "angle": 45, "speed": 10, "attribute": "B" },
+  { "coord": { "lng": 2.828278, "lat": 41.965013 }, "compass": 0, "angle": 45, "speed": 10, "attribute": "B" }
+]</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runSnapToRoad()">snap to road</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex1-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex1-code')">js snippet</button>
+                    </div>
+                    <div id="ex1-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex1-out" class="res">// waiting for execution...</pre>
+                        </div>
+                    </div>
+                    <div id="ex1-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const track = JSON.parse(document.getElementById('ex1-track').value);
+const result = await service.match(track);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: Speeding Detection -->
+        <section id="ex-speeding" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">violations</span>
+                    <span class="badge badge-api">match()</span>
+                </div>
+                <h2>speeding detection</h2>
+            </div>
+            <div class="card-body">
+                <p>detect segments where the vehicle exceeded the speed limit.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>enable speeding</label>
+                            <select id="ex2-speeding">
+                                <option value="true" selected>yes</option>
+                                <option value="false">no</option>
+                            </select>
+                        </div>
+                        <div class="input-item">
+                            <label>tolerance (km/h)</label>
+                            <input type="number" id="ex2-tolerance" value="10">
+                        </div>
+                        <div class="input-item">
+                            <label>return points</label>
+                            <select id="ex2-points">
+                                <option value="false" selected>no</option>
+                                <option value="true">yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runSpeedingDetection()">detect speeding</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex2-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex2-code')">js snippet</button>
+                    </div>
+                    <div id="ex2-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex2-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex2-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.match(sampleTrack, {
+  speeding: true,
+  speedTolerance: 10,
+  points: false
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../../dist/index.min.js"></script>
+    <script src="common.js"></script>
+    <script>
+
+        async function runSnapToRoad() {
+            try {
+                const service = getService();
+                const track = JSON.parse(document.getElementById('ex1-track').value);
+                const result = await service.match(track);
+                log('ex1-out', result);
+            } catch (e) { log('ex1-out', 'error: ' + e.message); }
+        }
+
+        async function runSpeedingDetection() {
+            try {
+                const service = getService();
+                const speeding = document.getElementById('ex2-speeding').value === 'true';
+                const speedTolerance = parseInt(document.getElementById('ex2-tolerance').value);
+                const points = document.getElementById('ex2-points').value === 'true';
+
+                const result = await service.match(sampleTrack, { speeding, speedTolerance, points });
+
+                const speedingSegments = result.segments.filter(s => s.speeding);
+                const summary = {
+                    totalDistance: result.totalDistance,
+                    segmentsCount: result.segments.length,
+                    speedingDetected: speedingSegments.length > 0,
+                    speedingSegments: speedingSegments.map(s => ({
+                        attribute: s.attribute,
+                        distance: s.distance,
+                        speeding: s.speeding
+                    })),
+                    allSegments: result.segments
+                };
+                log('ex2-out', summary);
+            } catch (e) { log('ex2-out', 'error: ' + e.message); }
+        }
+    </script>
+</body>
+
+</html>

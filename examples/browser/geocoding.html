@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - Geocoding Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="" disabled selected>navigate to example...</option>
+                    <option value="index.html">🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">getting started</div>
+            <ul class="nav-links">
+                <li><a href="#config-section" class="active"><span>🔑</span> authentication</a></li>
+                <li><a href="#setup"><span>⚡</span> initialization</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">geocoding examples</div>
+            <ul class="nav-links">
+                <li><a href="#ex-structured"><span>📍</span> structured search</a></li>
+                <li><a href="#ex-single"><span>🔤</span> single parameter</a></li>
+                <li><a href="#ex-locality"><span>🏙️</span> locality search</a></li>
+                <li><a href="#ex-postal"><span>📮</span> postal code</a></li>
+                <li><a href="#ex-road"><span>🛣️</span> road milestone</a></li>
+                <li><a href="#ex-cities"><span>🏘️</span> cities by postal</a></li>
+                <li><a href="#ex-advanced"><span>🔧</span> advanced search</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>geocoding guide</h1>
+            <p>convert addresses, localities, and postal codes into geographic coordinates using the cercalia geocoding
+                service.</p>
+        </section>
+
+        <!-- API Key Configuration -->
+        <section id="config-section" class="example-card"
+            style="border: 2px solid var(--primary); background: #f0f7ff;">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary);">authentication
+                        </h2>
+                        <p style="margin-bottom: 0; font-size: 0.9rem;">enter your cercalia api key to authorize sdk
+                            services.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex: 2; min-width: 350px;">
+                        <div class="input-item" style="flex: 1;">
+                            <input type="text" id="api-key" value="" placeholder="paste your api key here..."
+                                style="width: 100%; border-color: var(--primary); padding: 0.8rem 1rem; background: white;">
+                        </div>
+                        <button class="btn-run" onclick="updateConfig()" style="white-space: nowrap; padding: 0 2rem;">
+                            apply key
+                        </button>
+                    </div>
+                </div>
+                <div id="config-status"
+                    style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: lowercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+                    waiting for api key
+                </div>
+            </div>
+        </section>
+
+        <!-- Initialization Section -->
+        <section id="setup" class="setup-card">
+            <h2>service initialization</h2>
+            <div class="code-wrap">
+                <pre>// initialize the geocoding service
+const service = new CercaliaSDK.GeocodingService(CercaliaSDK.config.cercalia);</pre>
+            </div>
+        </section>
+
+        <!-- Example 1: Structured Search -->
+        <section id="ex-structured" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">address</span>
+                    <span class="badge badge-api">geocode()</span>
+                </div>
+                <h2>structured address search</h2>
+            </div>
+            <div class="card-body">
+                <p>search using separate address components (street, locality, postal code).</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>street</label>
+                            <input type="text" id="ex1-street" value="diagonal 22">
+                        </div>
+                        <div class="input-item">
+                            <label>locality</label>
+                            <input type="text" id="ex1-locality" value="barcelona">
+                        </div>
+                        <div class="input-item">
+                            <label>country code</label>
+                            <input type="text" id="ex1-country" value="ESP">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runStructuredSearch()">run geocoding</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex1-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex1-code')">js snippet</button>
+                    </div>
+                    <div id="ex1-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex1-out" class="res">// waiting for execution...</pre>
+                        </div>
+                    </div>
+                    <div id="ex1-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.geocode({
+  street: 'diagonal 22',
+  locality: 'barcelona',
+  countryCode: 'ESP'
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: Single Parameter -->
+        <section id="ex-single" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">full address</span>
+                    <span class="badge badge-api">geocode()</span>
+                </div>
+                <h2>single parameter search</h2>
+            </div>
+            <div class="card-body">
+                <p>search using a complete address string.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item" style="grid-column: span 2;">
+                            <label>full address</label>
+                            <input type="text" id="ex2-address" value="provença 589, 08026 barcelona"
+                                style="width: 100%;">
+                        </div>
+                        <div class="input-item">
+                            <label>country code</label>
+                            <input type="text" id="ex2-country" value="ESP">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runSingleSearch()">search</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex2-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex2-code')">js snippet</button>
+                    </div>
+                    <div id="ex2-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex2-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex2-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.geocode({
+  street: 'provença 589, 08026 barcelona',
+  countryCode: 'ESP'
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 3: Locality Search -->
+        <section id="ex-locality" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">city</span>
+                    <span class="badge badge-api">geocode()</span>
+                </div>
+                <h2>locality search</h2>
+            </div>
+            <div class="card-body">
+                <p>get center coordinates of a city or locality.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>locality name</label>
+                            <input type="text" id="ex3-locality" value="Madrid">
+                        </div>
+                        <div class="input-item">
+                            <label>country code</label>
+                            <input type="text" id="ex3-country" value="ESP">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runLocalitySearch()">search locality</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex3-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex3-code')">js snippet</button>
+                    </div>
+                    <div id="ex3-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex3-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex3-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.geocode({
+  locality: 'Madrid',
+  countryCode: 'ESP'
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 4: Postal Code -->
+        <section id="ex-postal" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">postal</span>
+                    <span class="badge badge-api">geocode()</span>
+                </div>
+                <h2>postal code search</h2>
+            </div>
+            <div class="card-body">
+                <p>find the center coordinates of a postal code area.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>postal code</label>
+                            <input type="text" id="ex4-pcode" value="08025">
+                        </div>
+                        <div class="input-item">
+                            <label>country code</label>
+                            <input type="text" id="ex4-country" value="ESP">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runPostalCodeSearch()">search</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex4-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex4-code')">js snippet</button>
+                    </div>
+                    <div id="ex4-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex4-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex4-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.geocode({
+  postalCode: '08025',
+  countryCode: 'ESP'
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 5: Road Milestone -->
+        <section id="ex-road" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">roads</span>
+                    <span class="badge badge-api">geocodeRoad()</span>
+                </div>
+                <h2>road milestone geocoding</h2>
+            </div>
+            <div class="card-body">
+                <p>locate a specific kilometer marker on a road.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>road name</label>
+                            <input type="text" id="ex5-road" value="M-45">
+                        </div>
+                        <div class="input-item">
+                            <label>kilometer</label>
+                            <input type="number" id="ex5-km" value="12">
+                        </div>
+                        <div class="input-item">
+                            <label>subregion</label>
+                            <input type="text" id="ex5-subreg" value="Madrid">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runRoadMilestone()">locate</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex5-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex5-code')">js snippet</button>
+                    </div>
+                    <div id="ex5-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex5-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex5-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.geocodeRoad('M-45', 12, {
+  countryCode: 'ESP',
+  subregion: 'Madrid'
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 6: Cities by Postal Code -->
+        <section id="ex-cities" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">utility</span>
+                    <span class="badge badge-api">geocodeCitiesByPostalCode()</span>
+                </div>
+                <h2>cities by postal code</h2>
+            </div>
+            <div class="card-body">
+                <p>get all localities associated with a postal code.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>postal code</label>
+                            <input type="text" id="ex6-pcode" value="40160">
+                        </div>
+                        <div class="input-item">
+                            <label>country code</label>
+                            <input type="text" id="ex6-country" value="ESP">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runCitiesByPostalCode()">get cities</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex6-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex6-code')">js snippet</button>
+                    </div>
+                    <div id="ex6-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex6-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex6-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.geocodeCitiesByPostalCode(
+  '40160',
+  'ESP'
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 7: Advanced Search -->
+        <section id="ex-advanced" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">advanced</span>
+                    <span class="badge badge-api">geocode()</span>
+                </div>
+                <h2>advanced search with regions</h2>
+            </div>
+            <div class="card-body">
+                <p>disambiguate results using administrative levels.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>locality</label>
+                            <input type="text" id="ex7-locality" value="Sabadell">
+                        </div>
+                        <div class="input-item">
+                            <label>region</label>
+                            <input type="text" id="ex7-region" value="Cataluña">
+                        </div>
+                        <div class="input-item">
+                            <label>subregion</label>
+                            <input type="text" id="ex7-subreg" value="Barcelona">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runAdvancedSearch()">search</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex7-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex7-code')">js snippet</button>
+                    </div>
+                    <div id="ex7-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex7-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex7-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.geocode({
+  locality: 'Sabadell',
+  region: 'Cataluña',
+  subregion: 'Barcelona',
+  countryCode: 'ESP'
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../../dist/index.min.js"></script>
+    <script src="common.js"></script>
+    <script>
+        async function runStructuredSearch() {
+            try {
+                const service = getService();
+                const results = await service.geocode({
+                    street: document.getElementById('ex1-street').value,
+                    locality: document.getElementById('ex1-locality').value,
+                    countryCode: document.getElementById('ex1-country').value
+                });
+                log('ex1-out', results);
+            } catch (e) { log('ex1-out', 'error: ' + e.message); }
+        }
+
+        async function runSingleSearch() {
+            try {
+                const service = getService();
+                const results = await service.geocode({
+                    street: document.getElementById('ex2-address').value,
+                    countryCode: document.getElementById('ex2-country').value
+                });
+                log('ex2-out', results);
+            } catch (e) { log('ex2-out', 'error: ' + e.message); }
+        }
+
+        async function runLocalitySearch() {
+            try {
+                const service = getService();
+                const results = await service.geocode({
+                    locality: document.getElementById('ex3-locality').value,
+                    countryCode: document.getElementById('ex3-country').value
+                });
+                log('ex3-out', results);
+            } catch (e) { log('ex3-out', 'error: ' + e.message); }
+        }
+
+        async function runPostalCodeSearch() {
+            try {
+                const service = getService();
+                const results = await service.geocode({
+                    postalCode: document.getElementById('ex4-pcode').value,
+                    countryCode: document.getElementById('ex4-country').value
+                });
+                log('ex4-out', results);
+            } catch (e) { log('ex4-out', 'error: ' + e.message); }
+        }
+
+        async function runRoadMilestone() {
+            try {
+                const service = getService();
+                const roadName = document.getElementById('ex5-road').value;
+                const km = parseFloat(document.getElementById('ex5-km').value);
+                const subregion = document.getElementById('ex5-subreg').value;
+                const results = await service.geocodeRoad(roadName, km, {
+                    countryCode: 'ESP',
+                    subregion: subregion || undefined
+                });
+                log('ex5-out', results);
+            } catch (e) { log('ex5-out', 'error: ' + e.message); }
+        }
+
+        async function runCitiesByPostalCode() {
+            try {
+                const service = getService();
+                const results = await service.geocodeCitiesByPostalCode(
+                    document.getElementById('ex6-pcode').value,
+                    document.getElementById('ex6-country').value
+                );
+                log('ex6-out', results);
+            } catch (e) { log('ex6-out', 'error: ' + e.message); }
+        }
+
+        async function runAdvancedSearch() {
+            try {
+                const service = getService();
+                const results = await service.geocode({
+                    locality: document.getElementById('ex7-locality').value,
+                    region: document.getElementById('ex7-region').value,
+                    subregion: document.getElementById('ex7-subreg').value,
+                    countryCode: 'ESP'
+                });
+                log('ex7-out', results);
+            } catch (e) { log('ex7-out', 'error: ' + e.message); }
+        }
+    </script>
+</body>
+
+</html>

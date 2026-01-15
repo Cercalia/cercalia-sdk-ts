@@ -1,0 +1,29 @@
+# Source files
+src/
+tests/
+examples/
+
+# Config files
+.eslintrc.cjs
+.oxlintrc.json
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+api-extractor.json
+
+# CI/CD
+Jenkinsfile
+.git/
+.gitignore
+
+# Documentation source (keep built docs/)
+# docs/ is intentionally published
+
+# Development
+node_modules/
+.vscode/
+.idea/
+
+# Build artifacts
+*.log
+*.tgz

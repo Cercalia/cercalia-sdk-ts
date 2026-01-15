@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/api-extractor/v7/api-extractor.schema.json",
+  "mainEntryPointFilePath": "./dist/index.d.ts",
+  "apiReport": {
+    "enabled": true,
+    "reportFileName": "api-report.md",
+    "reportFolder": "."
+  },
+  "docModel": {
+    "enabled": true,
+    "apiJsonFilePath": "./temp/cercalia-sdk-ts.api.json"
+  },
+  "dtsRollup": {
+    "enabled": false
+  }
+}

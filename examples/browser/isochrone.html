@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - Isochrone Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="" disabled selected>navigate to example...</option>
+                    <option value="index.html">🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">getting started</div>
+            <ul class="nav-links">
+                <li><a href="#config-section" class="active"><span>🔑</span> authentication</a></li>
+                <li><a href="#setup"><span>⚡</span> initialization</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">isochrone examples</div>
+            <ul class="nav-links">
+                <li><a href="#ex-time"><span>⏱️</span> time-based</a></li>
+                <li><a href="#ex-distance"><span>📏</span> distance-based</a></li>
+                <li><a href="#ex-multiple"><span>🎯</span> multiple zones</a></li>
+                <li><a href="#ex-simplified"><span>📐</span> simplified hull</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>isochrone guide</h1>
+            <p>calculate reachable areas from a point within a given time or distance using the cercalia isochrone
+                service.</p>
+        </section>
+
+        <!-- API Key Configuration -->
+        <section id="config-section" class="example-card"
+            style="border: 2px solid var(--primary); background: #f0f7ff;">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary);">authentication
+                        </h2>
+                        <p style="margin-bottom: 0; font-size: 0.9rem;">enter your cercalia api key to authorize sdk
+                            services.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex: 2; min-width: 350px;">
+                        <div class="input-item" style="flex: 1;">
+                            <input type="text" id="api-key" value="" placeholder="paste your api key here..."
+                                style="width: 100%; border-color: var(--primary); padding: 0.8rem 1rem; background: white;">
+                        </div>
+                        <button class="btn-run" onclick="updateConfig()" style="white-space: nowrap; padding: 0 2rem;">
+                            apply key
+                        </button>
+                    </div>
+                </div>
+                <div id="config-status"
+                    style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: lowercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+                    waiting for api key
+                </div>
+            </div>
+        </section>
+
+        <!-- Initialization Section -->
+        <section id="setup" class="setup-card">
+            <h2>service initialization</h2>
+            <div class="code-wrap">
+                <pre>// initialize the isochrone service
+const service = new CercaliaSDK.IsochroneService(CercaliaSDK.config.cercalia);</pre>
+            </div>
+        </section>
+
+        <!-- Example 1: Time-based -->
+        <section id="ex-time" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">time</span>
+                    <span class="badge badge-api">calculate()</span>
+                </div>
+                <h2>time-based isochrone</h2>
+            </div>
+            <div class="card-body">
+                <p>calculate an isochrone showing the area reachable within a specified time.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex1-lat" value="41.9723144" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex1-lng" value="2.8260807" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>time (minutes)</label>
+                            <input type="number" id="ex1-value" value="2">
+                        </div>
+                        <div class="input-item">
+                            <label>method</label>
+                            <input type="text" id="ex1-method" value="concavehull">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runTimeIsochrone()">calculate isochrone</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex1-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex1-code')">js snippet</button>
+                    </div>
+                    <div id="ex1-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex1-out" class="res">// waiting for execution...</pre>
+                        </div>
+                    </div>
+                    <div id="ex1-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.calculate(
+  { lat: 41.9723144, lng: 2.8260807 },
+  { value: 2, weight: 'time', method: 'concavehull' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: Distance-based -->
+        <section id="ex-distance" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">distance</span>
+                    <span class="badge badge-api">calculate()</span>
+                </div>
+                <h2>distance-based isochrone</h2>
+            </div>
+            <div class="card-body">
+                <p>calculate an isochrone showing the area reachable within a specified distance.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex2-lat" value="41.9723144" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex2-lng" value="2.8260807" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>distance (meters)</label>
+                            <input type="number" id="ex2-value" value="1000">
+                        </div>
+                        <div class="input-item">
+                            <label>method</label>
+                            <input type="text" id="ex2-method" value="concavehull">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runDistanceIsochrone()">calculate</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex2-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex2-code')">js snippet</button>
+                    </div>
+                    <div id="ex2-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex2-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex2-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.calculate(
+  { lat: 41.9723144, lng: 2.8260807 },
+  { value: 1000, weight: 'distance', method: 'concavehull' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 3: Multiple Isochrones -->
+        <section id="ex-multiple" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">concentric</span>
+                    <span class="badge badge-api">calculateMultiple()</span>
+                </div>
+                <h2>multiple isochrones</h2>
+            </div>
+            <div class="card-body">
+                <p>calculate multiple concentric isochrones in a single request (e.g., 2, 5, and 10 minutes).</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex3-lat" value="41.9723144" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex3-lng" value="2.8260807" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>time values (comma-separated)</label>
+                            <input type="text" id="ex3-values" value="2,5,10">
+                        </div>
+                        <div class="input-item">
+                            <label>method</label>
+                            <input type="text" id="ex3-method" value="concavehull">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runMultipleIsochrones()">calculate multiple</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex3-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex3-code')">js snippet</button>
+                    </div>
+                    <div id="ex3-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex3-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex3-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.calculateMultiple(
+  { lat: 41.9723144, lng: 2.8260807 },
+  [2, 5, 10],
+  { weight: 'time', method: 'concavehull' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 4: Simplified (convexhull) -->
+        <section id="ex-simplified" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">fast</span>
+                    <span class="badge badge-api">calculate()</span>
+                </div>
+                <h2>simplified isochrone</h2>
+            </div>
+            <div class="card-body">
+                <p>use the faster convexhull method for a simplified polygon shape.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex4-lat" value="41.9723144" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex4-lng" value="2.8260807" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>time (minutes)</label>
+                            <input type="number" id="ex4-value" value="5">
+                        </div>
+                        <div class="input-item">
+                            <label>method</label>
+                            <input type="text" id="ex4-method" value="convexhull" readonly style="background: #f1f5f9;">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runSimplifiedIsochrone()">calculate simplified</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex4-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex4-code')">js snippet</button>
+                    </div>
+                    <div id="ex4-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex4-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex4-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.calculate(
+  { lat: 41.9723144, lng: 2.8260807 },
+  { value: 5, weight: 'time', method: 'convexhull' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../../dist/index.min.js"></script>
+    <script src="common.js"></script>
+    <script>
+
+        async function runTimeIsochrone() {
+            try {
+                const service = getService();
+                const result = await service.calculate(
+                    { lat: parseFloat(document.getElementById('ex1-lat').value), lng: parseFloat(document.getElementById('ex1-lng').value) },
+                    { value: parseInt(document.getElementById('ex1-value').value), weight: 'time', method: document.getElementById('ex1-method').value }
+                );
+                log('ex1-out', result);
+            } catch (e) { log('ex1-out', 'error: ' + e.message); }
+        }
+
+        async function runDistanceIsochrone() {
+            try {
+                const service = getService();
+                const result = await service.calculate(
+                    { lat: parseFloat(document.getElementById('ex2-lat').value), lng: parseFloat(document.getElementById('ex2-lng').value) },
+                    { value: parseInt(document.getElementById('ex2-value').value), weight: 'distance', method: document.getElementById('ex2-method').value }
+                );
+                log('ex2-out', result);
+            } catch (e) { log('ex2-out', 'error: ' + e.message); }
+        }
+
+        async function runMultipleIsochrones() {
+            try {
+                const service = getService();
+                const values = document.getElementById('ex3-values').value.split(',').map(v => parseInt(v.trim()));
+                const results = await service.calculateMultiple(
+                    { lat: parseFloat(document.getElementById('ex3-lat').value), lng: parseFloat(document.getElementById('ex3-lng').value) },
+                    values,
+                    { weight: 'time', method: document.getElementById('ex3-method').value }
+                );
+                log('ex3-out', results);
+            } catch (e) { log('ex3-out', 'error: ' + e.message); }
+        }
+
+        async function runSimplifiedIsochrone() {
+            try {
+                const service = getService();
+                const result = await service.calculate(
+                    { lat: parseFloat(document.getElementById('ex4-lat').value), lng: parseFloat(document.getElementById('ex4-lng').value) },
+                    { value: parseInt(document.getElementById('ex4-value').value), weight: 'time', method: document.getElementById('ex4-method').value }
+                );
+                log('ex4-out', result);
+            } catch (e) { log('ex4-out', 'error: ' + e.message); }
+        }
+    </script>
+</body>
+
+</html>

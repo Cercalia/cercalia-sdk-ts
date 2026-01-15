@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - Interactive Examples</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        /* Specific layout override for the dashboard */
+        body {
+            background-color: white;
+        }
+
+        aside {
+            background-color: #f8fafc;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+        }
+
+        .section-header {
+            margin-top: 4rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: lowercase;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            flex: 1;
+            padding: 1.5rem;
+            background: var(--primary-light);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(0, 155, 74, 0.1);
+        }
+
+        .stat-val {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: lowercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="index.html" selected>🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">quick access</div>
+            <ul class="nav-links">
+                <li><a href="#core-services" class="active"><span>📦</span> core services</a></li>
+                <li><a href="#specialized"><span>⚙️</span> specialized</a></li>
+                <li><a href="https://docs.cercalia.com" target="_blank"><span>📖</span> documentation</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>Cercalia SDK</h1>
+            <p>Discover the power of location intelligence. explore our interactive examples to see how the cercalia
+                typescript sdk can transform your geo-spatial workflows.</p>
+        </section>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <span class="stat-val">11</span>
+                <span class="stat-label">available services</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-val">100%</span>
+                <span class="stat-label">typescript coverage</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-val">25+</span>
+                <span class="stat-label">live examples</span>
+            </div>
+        </div>
+
+        <div id="core-services" class="section-header">
+            <h2>core services</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <a href="geocoding.html" class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>geocoding</h3>
+                <p>convert addresses to precise coordinates. search by street, locality, or postal code.</p>
+                <div class="feature-footer">explore geocoding →</div>
+            </a>
+
+            <a href="reversegeocoding.html" class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>reverse geocoding</h3>
+                <p>translate coordinates into human-readable addresses. get census data and timezones.</p>
+                <div class="feature-footer">explore reverse →</div>
+            </a>
+
+            <a href="suggest.html" class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>suggest</h3>
+                <p>implement blazing-fast autocomplete for addresses. optimize user entry workflows.</p>
+                <div class="feature-footer">explore suggest →</div>
+            </a>
+
+            <a href="routing.html" class="feature-card">
+                <div class="feature-icon">🚗</div>
+                <h3>routing</h3>
+                <p>calculate optimal paths with truck restrictions, traffic awareness, and waypoint management.</p>
+                <div class="feature-footer">explore routing →</div>
+            </a>
+
+            <a href="isochrone.html" class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>isochrone</h3>
+                <p>visualize reachability. define areas based on travel time or distance from an origin.</p>
+                <div class="feature-footer">explore isochrone →</div>
+            </a>
+
+            <a href="poi.html" class="feature-card">
+                <div class="feature-icon">📌</div>
+                <h3>points of interest</h3>
+                <p>search thousands of POIs by category, proximity, or custom spatial queries.</p>
+                <div class="feature-footer">explore poi →</div>
+            </a>
+        </div>
+
+        <div id="specialized" class="section-header">
+            <h2>specialized services</h2>
+        </div>
+
+        <div class="dashboard-grid">
+            <a href="geofencing.html" class="feature-card">
+                <div class="feature-icon">⬢</div>
+                <h3>geofencing</h3>
+                <p>monitor assets against circular or polygonal boundaries. essential for logistics.</p>
+                <div class="feature-footer">explore geofencing →</div>
+            </a>
+
+            <a href="snaptoroad.html" class="feature-card">
+                <div class="feature-icon">🛣️</div>
+                <h3>snap to road</h3>
+                <p>clean GPS tracks by snapping them to the road network. calculate accurate distances.</p>
+                <div class="feature-footer">explore snap →</div>
+            </a>
+
+            <a href="staticmaps.html" class="feature-card">
+                <div class="feature-icon">🖼️</div>
+                <h3>static maps</h3>
+                <p>generate lightweight map images with markers and paths for reports.</p>
+                <div class="feature-footer">explore static →</div>
+            </a>
+        </div>
+
+        <footer
+            style="margin-top: 6rem; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.8rem; text-transform: lowercase;">
+            cercalia sdk typescript • build robust geo-spatial applications with ease.
+        </footer>
+    </main>
+
+    <script src="common.js"></script>
+</body>
+
+</html>

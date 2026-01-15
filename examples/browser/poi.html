@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - POI Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="" disabled selected>navigate to example...</option>
+                    <option value="index.html">🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">getting started</div>
+            <ul class="nav-links">
+                <li><a href="#config-section" class="active"><span>🔑</span> authentication</a></li>
+                <li><a href="#setup"><span>⚡</span> initialization</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">poi examples</div>
+            <ul class="nav-links">
+                <li><a href="#ex-nearest"><span>📍</span> nearest pois</a></li>
+                <li><a href="#ex-routing"><span>🚗</span> with routing</a></li>
+                <li><a href="#ex-extent"><span>🗺️</span> in extent</a></li>
+                <li><a href="#ex-polygon"><span>⬢</span> in polygon</a></li>
+                <li><a href="#ex-weather"><span>🌤️</span> weather forecast</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>poi guide</h1>
+            <p>search for points of interest by proximity, routing distance, geographic extent, or polygon boundaries.
+            </p>
+        </section>
+
+        <!-- API Key Configuration -->
+        <section id="config-section" class="example-card"
+            style="border: 2px solid var(--primary); background: #f0f7ff;">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary);">authentication
+                        </h2>
+                        <p style="margin-bottom: 0; font-size: 0.9rem;">enter your cercalia api key to authorize sdk
+                            services.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex: 2; min-width: 350px;">
+                        <div class="input-item" style="flex: 1;">
+                            <input type="text" id="api-key" value="" placeholder="paste your api key here..."
+                                style="width: 100%; border-color: var(--primary); padding: 0.8rem 1rem; background: white;">
+                        </div>
+                        <button class="btn-run" onclick="updateConfig()" style="white-space: nowrap; padding: 0 2rem;">
+                            apply key
+                        </button>
+                    </div>
+                </div>
+                <div id="config-status"
+                    style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: lowercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+                    waiting for api key
+                </div>
+            </div>
+        </section>
+
+        <!-- Initialization Section -->
+        <section id="setup" class="setup-card">
+            <h2>service initialization</h2>
+            <div class="code-wrap">
+                <pre>// initialize the poi service
+const service = new CercaliaSDK.PoiService(CercaliaSDK.config.cercalia);</pre>
+            </div>
+        </section>
+
+        <!-- Example 1: Nearest POIs -->
+        <section id="ex-nearest" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">proximity</span>
+                    <span class="badge badge-api">searchNearest()</span>
+                </div>
+                <h2>nearest pois</h2>
+            </div>
+            <div class="card-body">
+                <p>search for the nearest points of interest by straight-line distance.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex1-lat" value="40.3691" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex1-lng" value="-3.589" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>category</label>
+                            <input type="text" id="ex1-cat" value="C001">
+                        </div>
+                        <div class="input-item">
+                            <label>limit</label>
+                            <input type="number" id="ex1-limit" value="5">
+                        </div>
+                        <div class="input-item">
+                            <label>radius (m)</label>
+                            <input type="number" id="ex1-radius" value="10000">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runNearestSearch()">search nearest</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex1-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex1-code')">js snippet</button>
+                    </div>
+                    <div id="ex1-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex1-out" class="res">// waiting for execution...</pre>
+                        </div>
+                    </div>
+                    <div id="ex1-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.searchNearest(
+  { lat: 40.3691, lng: -3.589 },
+  { 
+    categories: ['C001'], 
+    limit: 5, 
+    radius: 10000 
+  }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: With Routing -->
+        <section id="ex-routing" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">routing</span>
+                    <span class="badge badge-api">searchNearestWithRouting()</span>
+                </div>
+                <h2>nearest with routing</h2>
+            </div>
+            <div class="card-body">
+                <p>find pois ordered by actual route distance or time.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex2-lat" value="40.3691" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex2-lng" value="-3.589" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>category</label>
+                            <input type="text" id="ex2-cat" value="C001">
+                        </div>
+                        <div class="input-item">
+                            <label>limit</label>
+                            <input type="number" id="ex2-limit" value="3">
+                        </div>
+                        <div class="input-item">
+                            <label>weight</label>
+                            <input type="text" id="ex2-weight" value="time">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runRoutingSearch()">search with routing</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex2-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex2-code')">js snippet</button>
+                    </div>
+                    <div id="ex2-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex2-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex2-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.searchNearestWithRouting(
+  { lat: 40.3691, lng: -3.589 },
+  { 
+    categories: ['C001'], 
+    limit: 3, 
+    weight: 'time' 
+  }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 3: In Extent -->
+        <section id="ex-extent" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">bounding box</span>
+                    <span class="badge badge-api">searchInExtent()</span>
+                </div>
+                <h2>pois in extent</h2>
+            </div>
+            <div class="card-body">
+                <p>search for pois inside a rectangular bounding box.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> bounding box</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>upper-left lat</label>
+                            <input type="number" id="ex3-ul-lat" value="42.144102962" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>upper-left lng</label>
+                            <input type="number" id="ex3-ul-lng" value="-0.414886914" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>lower-right lat</label>
+                            <input type="number" id="ex3-lr-lat" value="42.139342832" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>lower-right lng</label>
+                            <input type="number" id="ex3-lr-lng" value="-0.407628526" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>category</label>
+                            <input type="text" id="ex3-cat" value="D00GAS">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runExtentSearch()">search in extent</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex3-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex3-code')">js snippet</button>
+                    </div>
+                    <div id="ex3-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex3-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex3-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.searchInExtent(
+  {
+    upperLeft: { lat: 42.1441, lng: -0.4148 },
+    lowerRight: { lat: 42.1393, lng: -0.4076 }
+  },
+  { categories: ['D00GAS'] }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 4: In Polygon -->
+        <section id="ex-polygon" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">wkt</span>
+                    <span class="badge badge-api">searchInPolygon()</span>
+                </div>
+                <h2>pois in polygon</h2>
+            </div>
+            <div class="card-body">
+                <p>search for pois inside a polygon defined in wkt format.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid" style="grid-template-columns: 1fr;">
+                        <div class="input-item">
+                            <label>wkt polygon</label>
+                            <textarea id="ex4-wkt" rows="2"
+                                style="width: 100%;">POLYGON((2.149028778076172 41.39586980544921,2.146625518798828 41.41930231731321,2.1816444396972656 41.41981722266227,2.1813011169433594 41.398187683195694,2.149028778076172 41.39586980544921))</textarea>
+                        </div>
+                        <div class="input-item" style="width: 200px;">
+                            <label>category</label>
+                            <input type="text" id="ex4-cat" value="C001">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runPolygonSearch()">search in polygon</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex4-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex4-code')">js snippet</button>
+                    </div>
+                    <div id="ex4-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex4-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex4-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.searchInPolygon({
+  categories: ['C001'],
+  wkt: 'POLYGON((...))'
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 5: Weather Forecast -->
+        <section id="ex-weather" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">weather</span>
+                    <span class="badge badge-api">getWeatherForecast()</span>
+                </div>
+                <h2>weather forecast</h2>
+            </div>
+            <div class="card-body">
+                <p>get 6-day weather forecast for a location.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex5-lat" value="41.39818" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex5-lng" value="2.1490287" step="0.0001">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runWeatherSearch()">get weather</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex5-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex5-code')">js snippet</button>
+                    </div>
+                    <div id="ex5-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex5-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex5-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.getWeatherForecast({
+  lat: 41.39818,
+  lng: 2.1490287
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../../dist/index.min.js"></script>
+    <script src="common.js"></script>
+    <script>
+
+        async function runNearestSearch() {
+            try {
+                const service = getService();
+                const results = await service.searchNearest(
+                    { lat: parseFloat(document.getElementById('ex1-lat').value), lng: parseFloat(document.getElementById('ex1-lng').value) },
+                    { categories: [document.getElementById('ex1-cat').value], limit: parseInt(document.getElementById('ex1-limit').value), radius: parseInt(document.getElementById('ex1-radius').value) }
+                );
+                log('ex1-out', results);
+            } catch (e) { log('ex1-out', 'error: ' + e.message); }
+        }
+
+        async function runRoutingSearch() {
+            try {
+                const service = getService();
+                const results = await service.searchNearestWithRouting(
+                    { lat: parseFloat(document.getElementById('ex2-lat').value), lng: parseFloat(document.getElementById('ex2-lng').value) },
+                    { categories: [document.getElementById('ex2-cat').value], limit: parseInt(document.getElementById('ex2-limit').value), weight: document.getElementById('ex2-weight').value }
+                );
+                log('ex2-out', results);
+            } catch (e) { log('ex2-out', 'error: ' + e.message); }
+        }
+
+        async function runExtentSearch() {
+            try {
+                const service = getService();
+                const extent = {
+                    upperLeft: { lat: parseFloat(document.getElementById('ex3-ul-lat').value), lng: parseFloat(document.getElementById('ex3-ul-lng').value) },
+                    lowerRight: { lat: parseFloat(document.getElementById('ex3-lr-lat').value), lng: parseFloat(document.getElementById('ex3-lr-lng').value) }
+                };
+                const results = await service.searchInExtent(extent, { categories: [document.getElementById('ex3-cat').value] });
+                log('ex3-out', results);
+            } catch (e) { log('ex3-out', 'error: ' + e.message); }
+        }
+
+        async function runPolygonSearch() {
+            try {
+                const service = getService();
+                const results = await service.searchInPolygon({
+                    categories: [document.getElementById('ex4-cat').value],
+                    wkt: document.getElementById('ex4-wkt').value
+                });
+                log('ex4-out', results);
+            } catch (e) { log('ex4-out', 'error: ' + e.message); }
+        }
+
+        async function runWeatherSearch() {
+            try {
+                const service = getService();
+                const result = await service.getWeatherForecast({
+                    lat: parseFloat(document.getElementById('ex5-lat').value),
+                    lng: parseFloat(document.getElementById('ex5-lng').value)
+                });
+                log('ex5-out', result);
+            } catch (e) { log('ex5-out', 'error: ' + e.message); }
+        }
+    </script>
+</body>
+
+</html>

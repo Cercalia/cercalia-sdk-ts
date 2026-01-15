@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - Proximity Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="" disabled selected>navigate to example...</option>
+                    <option value="index.html">🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">getting started</div>
+            <ul class="nav-links">
+                <li><a href="#config-section" class="active"><span>🔑</span> authentication</a></li>
+                <li><a href="#setup"><span>⚡</span> initialization</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">proximity examples</div>
+            <ul class="nav-links">
+                <li><a href="#ex-nearest"><span>📍</span> find nearest</a></li>
+                <li><a href="#ex-routing"><span>🚗</span> with routing</a></li>
+                <li><a href="#ex-category"><span>🏷️</span> by category</a></li>
+                <li><a href="#ex-multi"><span>📋</span> multiple categories</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>proximity guide</h1>
+            <p>find the nearest points of interest using straight-line distance or actual routing calculations.</p>
+        </section>
+
+        <!-- API Key Configuration -->
+        <section id="config-section" class="example-card"
+            style="border: 2px solid var(--primary); background: #f0f7ff;">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary);">authentication
+                        </h2>
+                        <p style="margin-bottom: 0; font-size: 0.9rem;">enter your cercalia api key to authorize sdk
+                            services.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex: 2; min-width: 350px;">
+                        <div class="input-item" style="flex: 1;">
+                            <input type="text" id="api-key" value="" placeholder="paste your api key here..."
+                                style="width: 100%; border-color: var(--primary); padding: 0.8rem 1rem; background: white;">
+                        </div>
+                        <button class="btn-run" onclick="updateConfig()" style="white-space: nowrap; padding: 0 2rem;">
+                            apply key
+                        </button>
+                    </div>
+                </div>
+                <div id="config-status"
+                    style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: lowercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+                    waiting for api key
+                </div>
+            </div>
+        </section>
+
+        <!-- Initialization Section -->
+        <section id="setup" class="setup-card">
+            <h2>service initialization</h2>
+            <div class="code-wrap">
+                <pre>// initialize the proximity service
+const service = new CercaliaSDK.ProximityService(CercaliaSDK.config.cercalia);</pre>
+            </div>
+        </section>
+
+        <!-- Example 1: Find Nearest -->
+        <section id="ex-nearest" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">basic</span>
+                    <span class="badge badge-api">findNearest()</span>
+                </div>
+                <h2>find nearest pois</h2>
+            </div>
+            <div class="card-body">
+                <p>find pois near a center point using straight-line distance.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex1-lat" value="40.3691" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex1-lng" value="-3.589" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>categories</label>
+                            <input type="text" id="ex1-cat" value="C001">
+                        </div>
+                        <div class="input-item">
+                            <label>count</label>
+                            <input type="number" id="ex1-count" value="5">
+                        </div>
+                        <div class="input-item">
+                            <label>max radius (m)</label>
+                            <input type="number" id="ex1-radius" value="10000">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runNearestSearch()">find nearest</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex1-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex1-code')">js snippet</button>
+                    </div>
+                    <div id="ex1-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex1-out" class="res">// waiting for execution...</pre>
+                        </div>
+                    </div>
+                    <div id="ex1-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.findNearest({
+  center: { lat: 40.3691, lng: -3.589 },
+  categories: ['C001'],
+  count: 5,
+  maxRadius: 10000
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: With Routing -->
+        <section id="ex-routing" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">routing</span>
+                    <span class="badge badge-api">findNearestWithRouting()</span>
+                </div>
+                <h2>nearest with routing</h2>
+            </div>
+            <div class="card-body">
+                <p>find pois ordered by actual route distance or time.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex2-lat" value="40.3691" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex2-lng" value="-3.589" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>category</label>
+                            <input type="text" id="ex2-cat" value="C001">
+                        </div>
+                        <div class="input-item">
+                            <label>weight</label>
+                            <input type="text" id="ex2-weight" value="time">
+                        </div>
+                        <div class="input-item">
+                            <label>count</label>
+                            <input type="number" id="ex2-count" value="2">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runRoutingSearch()">find with routing</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex2-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex2-code')">js snippet</button>
+                    </div>
+                    <div id="ex2-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex2-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex2-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.findNearestWithRouting(
+  { lat: 40.3691, lng: -3.589 },
+  'C001',
+  'time',
+  2
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 3: By Category -->
+        <section id="ex-category" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">simple</span>
+                    <span class="badge badge-api">findNearestByCategory()</span>
+                </div>
+                <h2>by category</h2>
+            </div>
+            <div class="card-body">
+                <p>simplified method to find nearest pois of a specific category.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex3-lat" value="41.3851" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex3-lng" value="2.1734" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>category</label>
+                            <input type="text" id="ex3-cat" value="C014">
+                        </div>
+                        <div class="input-item">
+                            <label>count</label>
+                            <input type="number" id="ex3-count" value="5">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runCategorySearch()">search</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex3-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex3-code')">js snippet</button>
+                    </div>
+                    <div id="ex3-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex3-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex3-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.findNearestByCategory(
+  { lat: 41.3851, lng: 2.1734 },
+  'C014',
+  5
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 4: Multiple Categories -->
+        <section id="ex-multi" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">advanced</span>
+                    <span class="badge badge-api">findNearest()</span>
+                </div>
+                <h2>multiple categories</h2>
+            </div>
+            <div class="card-body">
+                <p>find nearest pois from multiple categories at once.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex4-lat" value="41.3851" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex4-lng" value="2.1734" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>categories (comma-sep)</label>
+                            <input type="text" id="ex4-cat" value="C001,C026">
+                        </div>
+                        <div class="input-item">
+                            <label>count</label>
+                            <input type="number" id="ex4-count" value="10">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runMultiCategorySearch()">search</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex4-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex4-code')">js snippet</button>
+                    </div>
+                    <div id="ex4-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex4-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex4-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.findNearest({
+  center: { lat: 41.3851, lng: 2.1734 },
+  categories: ['C001', 'C026'],
+  count: 10
+});</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../../dist/index.min.js"></script>
+    <script src="common.js"></script>
+    <script>
+
+        async function runNearestSearch() {
+            try {
+                const service = getService();
+                const results = await service.findNearest({
+                    center: { lat: parseFloat(document.getElementById('ex1-lat').value), lng: parseFloat(document.getElementById('ex1-lng').value) },
+                    categories: document.getElementById('ex1-cat').value.split(',').map(c => c.trim()),
+                    count: parseInt(document.getElementById('ex1-count').value),
+                    maxRadius: parseInt(document.getElementById('ex1-radius').value)
+                });
+                log('ex1-out', results);
+            } catch (e) { log('ex1-out', 'error: ' + e.message); }
+        }
+
+        async function runRoutingSearch() {
+            try {
+                const service = getService();
+                const results = await service.findNearestWithRouting(
+                    { lat: parseFloat(document.getElementById('ex2-lat').value), lng: parseFloat(document.getElementById('ex2-lng').value) },
+                    document.getElementById('ex2-cat').value,
+                    document.getElementById('ex2-weight').value,
+                    parseInt(document.getElementById('ex2-count').value)
+                );
+                log('ex2-out', results);
+            } catch (e) { log('ex2-out', 'error: ' + e.message); }
+        }
+
+        async function runCategorySearch() {
+            try {
+                const service = getService();
+                const results = await service.findNearestByCategory(
+                    { lat: parseFloat(document.getElementById('ex3-lat').value), lng: parseFloat(document.getElementById('ex3-lng').value) },
+                    document.getElementById('ex3-cat').value,
+                    parseInt(document.getElementById('ex3-count').value)
+                );
+                log('ex3-out', results);
+            } catch (e) { log('ex3-out', 'error: ' + e.message); }
+        }
+
+        async function runMultiCategorySearch() {
+            try {
+                const service = getService();
+                const results = await service.findNearest({
+                    center: { lat: parseFloat(document.getElementById('ex4-lat').value), lng: parseFloat(document.getElementById('ex4-lng').value) },
+                    categories: document.getElementById('ex4-cat').value.split(',').map(c => c.trim()),
+                    count: parseInt(document.getElementById('ex4-count').value)
+                });
+                log('ex4-out', results);
+            } catch (e) { log('ex4-out', 'error: ' + e.message); }
+        }
+    </script>
+</body>
+
+</html>

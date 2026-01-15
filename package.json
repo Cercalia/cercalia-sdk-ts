@@ -1,0 +1,44 @@
+{
+  "name": "@cercalia/sdk",
+  "version": "1.0.1",
+  "description": "Pure TypeScript SDK for Cercalia Web Services",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src test",
+    "lint:tsdoc": "eslint --ext .ts src --rule 'tsdoc/syntax: error'",
+    "docs:extract": "api-extractor run --local",
+    "docs:generate": "typedoc --out docs src/index.ts",
+    "docs:build": "npm run build && npm run docs:generate",
+    "docs:open": "open docs/index.html",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "typedoc": "^0.28.16",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "oxlint": "^1.38.0",
+    "tsc-alias": "^1.8.16",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}

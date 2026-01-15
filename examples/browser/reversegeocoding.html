@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - Reverse Geocoding Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="" disabled selected>navigate to example...</option>
+                    <option value="index.html">🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">getting started</div>
+            <ul class="nav-links">
+                <li><a href="#config-section" class="active"><span>🔑</span> authentication</a></li>
+                <li><a href="#setup"><span>⚡</span> initialization</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">reverse examples</div>
+            <ul class="nav-links">
+                <li><a href="#ex-address"><span>📍</span> address lookup</a></li>
+                <li><a href="#ex-batch"><span>📋</span> batch processing</a></li>
+                <li><a href="#ex-timezone"><span>🌐</span> timezone</a></li>
+                <li><a href="#ex-wkt"><span>⬢</span> intersecting regions</a></li>
+                <li><a href="#ex-census"><span>🗂️</span> census section</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>reverse geocoding guide</h1>
+            <p>convert coordinates to addresses, timezones, census sections, and more using the cercalia reverse
+                geocoding service.</p>
+        </section>
+
+        <!-- API Key Configuration -->
+        <section id="config-section" class="example-card"
+            style="border: 2px solid var(--primary); background: #f0f7ff;">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary);">authentication
+                        </h2>
+                        <p style="margin-bottom: 0; font-size: 0.9rem;">enter your cercalia api key to authorize sdk
+                            services.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex: 2; min-width: 350px;">
+                        <div class="input-item" style="flex: 1;">
+                            <input type="text" id="api-key" value="" placeholder="paste your api key here..."
+                                style="width: 100%; border-color: var(--primary); padding: 0.8rem 1rem; background: white;">
+                        </div>
+                        <button class="btn-run" onclick="updateConfig()" style="white-space: nowrap; padding: 0 2rem;">
+                            apply key
+                        </button>
+                    </div>
+                </div>
+                <div id="config-status"
+                    style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: lowercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+                    waiting for api key
+                </div>
+            </div>
+        </section>
+
+        <!-- Initialization Section -->
+        <section id="setup" class="setup-card">
+            <h2>service initialization</h2>
+            <div class="code-wrap">
+                <pre>// initialize the reverse geocoding service
+const service = new CercaliaSDK.ReverseGeocodingService(CercaliaSDK.config.cercalia);</pre>
+            </div>
+        </section>
+
+        <!-- Example 1: Address Lookup -->
+        <section id="ex-address" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">basic</span>
+                    <span class="badge badge-api">reverseGeocode()</span>
+                </div>
+                <h2>address lookup</h2>
+            </div>
+            <div class="card-body">
+                <p>get address information from coordinates at different precision levels.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex1-lat" value="37.777041" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex1-lng" value="-3.785477" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>level</label>
+                            <select id="ex1-level">
+                                <option value="adr" selected>adr - address</option>
+                                <option value="st">st - street</option>
+                                <option value="ct">ct - city</option>
+                                <option value="mun">mun - municipality</option>
+                                <option value="pcode">pcode - postal code</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runAddressReverse()">reverse geocode</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex1-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex1-code')">js snippet</button>
+                    </div>
+                    <div id="ex1-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex1-out" class="res">// waiting for execution...</pre>
+                        </div>
+                    </div>
+                    <div id="ex1-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.reverseGeocode(
+  { lat: 37.7770, lng: -3.7854 },
+  { level: 'adr' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: Batch Processing -->
+        <section id="ex-batch" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">batch</span>
+                    <span class="badge badge-api">reverseGeocodeBatch()</span>
+                </div>
+                <h2>batch processing</h2>
+            </div>
+            <div class="card-body">
+                <p>reverse geocode multiple coordinates in a single request.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> coordinates</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>coord 1 lat</label>
+                            <input type="number" id="ex2-lat1" value="37.777041" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>coord 1 lng</label>
+                            <input type="number" id="ex2-lng1" value="-3.785477" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>coord 2 lat</label>
+                            <input type="number" id="ex2-lat2" value="37.877041" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>coord 2 lng</label>
+                            <input type="number" id="ex2-lng2" value="-3.785770" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>level</label>
+                            <input type="text" id="ex2-level" value="adr">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runBatchReverse()">batch reverse</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex2-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex2-code')">js snippet</button>
+                    </div>
+                    <div id="ex2-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex2-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex2-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.reverseGeocodeBatch(
+  [
+    { lat: 37.7770, lng: -3.7854 },
+    { lat: 37.8770, lng: -3.7857 }
+  ],
+  { level: 'adr' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 3: Timezone -->
+        <section id="ex-timezone" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">timezone</span>
+                    <span class="badge badge-api">reverseGeocode()</span>
+                </div>
+                <h2>timezone lookup</h2>
+            </div>
+            <div class="card-body">
+                <p>get timezone information for a coordinate with local time conversion.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex3-lat" value="52.252025" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex3-lng" value="20.995254" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>datetime (iso 8601)</label>
+                            <input type="text" id="ex3-datetime" value="2019-09-27T14:30:12Z">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runTimezoneReverse()">get timezone</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex3-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex3-code')">js snippet</button>
+                    </div>
+                    <div id="ex3-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex3-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex3-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.reverseGeocode(
+  { lat: 52.2520, lng: 20.9952 },
+  { level: 'timezone', dateTime: '...' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 4: Intersecting Regions -->
+        <section id="ex-wkt" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">polygon</span>
+                    <span class="badge badge-api">getIntersectingRegions()</span>
+                </div>
+                <h2>intersecting regions</h2>
+            </div>
+            <div class="card-body">
+                <p>find regions that intersect with a polygon defined in wkt format.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid" style="grid-template-columns: 1fr;">
+                        <div class="input-item">
+                            <label>wkt polygon</label>
+                            <textarea id="ex4-wkt" rows="2"
+                                style="width: 100%;">POLYGON((2.1 41.3,2.2 41.3,2.2 41.4,2.1 41.4,2.1 41.3))</textarea>
+                        </div>
+                        <div class="input-item" style="width: 200px;">
+                            <label>level</label>
+                            <input type="text" id="ex4-level" value="mun">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runWKTReverse()">get regions</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex4-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex4-code')">js snippet</button>
+                    </div>
+                    <div id="ex4-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex4-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex4-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const results = await service.getIntersectingRegions(
+  'POLYGON((...))',
+  'mun'
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 5: Census Section -->
+        <section id="ex-census" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">spain only</span>
+                    <span class="badge badge-api">reverseGeocode()</span>
+                </div>
+                <h2>census section</h2>
+            </div>
+            <div class="card-body">
+                <p>get the census section (sección censal) for spanish coordinates.</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>latitude</label>
+                            <input type="number" id="ex5-lat" value="40.344689" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>longitude</label>
+                            <input type="number" id="ex5-lng" value="-3.653152" step="0.0001">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runCensusReverse()">get census</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex5-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex5-code')">js snippet</button>
+                    </div>
+                    <div id="ex5-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex5-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex5-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.reverseGeocode(
+  { lat: 40.3446, lng: -3.6531 },
+  { category: 'd00seccen' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../../dist/index.min.js"></script>
+    <script src="common.js"></script>
+    <script>
+
+        async function runAddressReverse() {
+            try {
+                const service = getService();
+                const result = await service.reverseGeocode(
+                    { lat: parseFloat(document.getElementById('ex1-lat').value), lng: parseFloat(document.getElementById('ex1-lng').value) },
+                    { level: document.getElementById('ex1-level').value }
+                );
+                log('ex1-out', result);
+            } catch (e) { log('ex1-out', 'error: ' + e.message); }
+        }
+
+        async function runBatchReverse() {
+            try {
+                const service = getService();
+                const coords = [
+                    { lat: parseFloat(document.getElementById('ex2-lat1').value), lng: parseFloat(document.getElementById('ex2-lng1').value) },
+                    { lat: parseFloat(document.getElementById('ex2-lat2').value), lng: parseFloat(document.getElementById('ex2-lng2').value) }
+                ];
+                const results = await service.reverseGeocodeBatch(coords, { level: document.getElementById('ex2-level').value });
+                log('ex2-out', results);
+            } catch (e) { log('ex2-out', 'error: ' + e.message); }
+        }
+
+        async function runTimezoneReverse() {
+            try {
+                const service = getService();
+                const result = await service.reverseGeocode(
+                    { lat: parseFloat(document.getElementById('ex3-lat').value), lng: parseFloat(document.getElementById('ex3-lng').value) },
+                    { level: 'timezone', dateTime: document.getElementById('ex3-datetime').value }
+                );
+                log('ex3-out', result);
+            } catch (e) { log('ex3-out', 'error: ' + e.message); }
+        }
+
+        async function runWKTReverse() {
+            try {
+                const service = getService();
+                const results = await service.getIntersectingRegions(
+                    document.getElementById('ex4-wkt').value,
+                    document.getElementById('ex4-level').value
+                );
+                log('ex4-out', results);
+            } catch (e) { log('ex4-out', 'error: ' + e.message); }
+        }
+
+        async function runCensusReverse() {
+            try {
+                const service = getService();
+                const result = await service.reverseGeocode(
+                    { lat: parseFloat(document.getElementById('ex5-lat').value), lng: parseFloat(document.getElementById('ex5-lng').value) },
+                    { category: 'd00seccen' }
+                );
+                log('ex5-out', result);
+            } catch (e) { log('ex5-out', 'error: ' + e.message); }
+        }
+    </script>
+</body>
+
+</html>

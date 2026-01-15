@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercalia SDK - Routing Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <img src="logo.svg" alt="Cercalia Logo">
+            <div class="nav-select-wrapper">
+                <select class="nav-select" onchange="window.location.href=this.value">
+                    <option value="" disabled selected>navigate to example...</option>
+                    <option value="index.html">🏠 dashboard</option>
+                    <option value="geocoding.html">📍 geocoding</option>
+                    <option value="reversegeocoding.html">🔄 reverse geocoding</option>
+                    <option value="suggest.html">🔍 suggest</option>
+                    <option value="routing.html">🚗 routing</option>
+                    <option value="isochrone.html">⏱️ isochrone</option>
+                    <option value="poi.html">📌 points of interest</option>
+                    <option value="proximity.html">📍 proximity</option>
+                    <option value="geoment.html">🗺️ geoment</option>
+                    <option value="geofencing.html">⬢ geofencing</option>
+                    <option value="snaptoroad.html">🛣️ snap to road</option>
+                    <option value="staticmaps.html">🖼️ static maps</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">getting started</div>
+            <ul class="nav-links">
+                <li><a href="#config-section" class="active"><span>🔑</span> authentication</a></li>
+                <li><a href="#setup"><span>⚡</span> initialization</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-label">routing examples</div>
+            <ul class="nav-links">
+                <li><a href="#ex-simple"><span>🚗</span> simple route</a></li>
+                <li><a href="#ex-waypoints"><span>📍</span> with waypoints</a></li>
+                <li><a href="#ex-tolls"><span>💰</span> avoid tolls</a></li>
+                <li><a href="#ex-traffic"><span>🚦</span> real-time traffic</a></li>
+                <li><a href="#ex-truck"><span>🚛</span> truck routing</a></li>
+                <li><a href="#ex-distance"><span>📏</span> distance only</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>routing guide</h1>
+            <p>calculate routes between points with support for waypoints, traffic, truck restrictions, and more.</p>
+        </section>
+
+        <!-- API Key Configuration -->
+        <section id="config-section" class="example-card"
+            style="border: 2px solid var(--primary); background: #f0f7ff;">
+            <div class="card-body" style="padding: 2.5rem;">
+                <div
+                    style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary);">authentication
+                        </h2>
+                        <p style="margin-bottom: 0; font-size: 0.9rem;">enter your cercalia api key to authorize sdk
+                            services.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex: 2; min-width: 350px;">
+                        <div class="input-item" style="flex: 1;">
+                            <input type="text" id="api-key" value="" placeholder="paste your api key here..."
+                                style="width: 100%; border-color: var(--primary); padding: 0.8rem 1rem; background: white;">
+                        </div>
+                        <button class="btn-run" onclick="updateConfig()" style="white-space: nowrap; padding: 0 2rem;">
+                            apply key
+                        </button>
+                    </div>
+                </div>
+                <div id="config-status"
+                    style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; text-transform: lowercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+                    waiting for api key
+                </div>
+            </div>
+        </section>
+
+        <!-- Initialization Section -->
+        <section id="setup" class="setup-card">
+            <h2>service initialization</h2>
+            <div class="code-wrap">
+                <pre>// initialize the routing service
+const service = new CercaliaSDK.RoutingService(CercaliaSDK.config.cercalia);</pre>
+            </div>
+        </section>
+
+        <!-- Example 1: Simple Route -->
+        <section id="ex-simple" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">basic</span>
+                    <span class="badge badge-api">calculateRoute()</span>
+                </div>
+                <h2>simple car route</h2>
+            </div>
+            <div class="card-body">
+                <p>calculate a basic route between two points (barcelona → madrid).</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> parameters</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>origin lat</label>
+                            <input type="number" id="ex1-origin-lat" value="41.3851" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>origin lng</label>
+                            <input type="number" id="ex1-origin-lng" value="2.1734" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>dest lat</label>
+                            <input type="number" id="ex1-dest-lat" value="40.4168" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>dest lng</label>
+                            <input type="number" id="ex1-dest-lng" value="-3.7038" step="0.0001">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runSimpleRoute()">calculate route</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex1-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex1-code')">js snippet</button>
+                    </div>
+                    <div id="ex1-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex1-out" class="res">// waiting for execution...</pre>
+                        </div>
+                    </div>
+                    <div id="ex1-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.calculateRoute(
+  { lat: 41.3851, lng: 2.1734 },
+  { lat: 40.4168, lng: -3.7038 }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 2: With Waypoints -->
+        <section id="ex-waypoints" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">waypoints</span>
+                    <span class="badge badge-api">calculateRoute()</span>
+                </div>
+                <h2>route with waypoints</h2>
+            </div>
+            <div class="card-body">
+                <p>calculate a route with intermediate stops (barcelona → zaragoza → valencia → madrid).</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> waypoints</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>waypoint 1 lat</label>
+                            <input type="number" id="ex2-wp1-lat" value="41.6488" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>waypoint 1 lng</label>
+                            <input type="number" id="ex2-wp1-lng" value="-0.8891" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>waypoint 2 lat</label>
+                            <input type="number" id="ex2-wp2-lat" value="39.4699" step="0.0001">
+                        </div>
+                        <div class="input-item">
+                            <label>waypoint 2 lng</label>
+                            <input type="number" id="ex2-wp2-lng" value="-0.3763" step="0.0001">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runWaypointsRoute()">calculate</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex2-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex2-code')">js snippet</button>
+                    </div>
+                    <div id="ex2-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex2-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex2-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.calculateRoute(
+  barcelona,
+  madrid,
+  { waypoints: [zaragoza, valencia] }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 3: Avoid Tolls -->
+        <section id="ex-tolls" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">tolls</span>
+                    <span class="badge badge-api">calculateRoute()</span>
+                </div>
+                <h2>avoid tolls</h2>
+            </div>
+            <div class="card-body">
+                <p>compare routes with and without toll roads.</p>
+
+                <button class="btn-run" onclick="runTollsRoute()">compare routes</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex3-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex3-code')">js snippet</button>
+                    </div>
+                    <div id="ex3-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex3-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex3-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const withTolls = await service.calculateRoute(
+  barcelona, madrid, { avoidTolls: false }
+);
+const withoutTolls = await service.calculateRoute(
+  barcelona, madrid, { avoidTolls: true }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 4: Real-time Traffic -->
+        <section id="ex-traffic" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">traffic</span>
+                    <span class="badge badge-api">calculateRoute()</span>
+                </div>
+                <h2>real-time traffic</h2>
+            </div>
+            <div class="card-body">
+                <p>calculate route considering current traffic conditions.</p>
+
+                <button class="btn-run" onclick="runTrafficRoute()">calculate with traffic</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex4-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex4-code')">js snippet</button>
+                    </div>
+                    <div id="ex4-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex4-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex4-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.calculateRoute(
+  barcelona,
+  madrid,
+  { weight: 'realtime' }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 5: Truck Routing -->
+        <section id="ex-truck" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">truck</span>
+                    <span class="badge badge-api">calculateRoute()</span>
+                </div>
+                <h2>truck routing</h2>
+            </div>
+            <div class="card-body">
+                <p>route for a heavy truck with physical restrictions (40t, 4.5m height).</p>
+
+                <div class="params-block">
+                    <h3><span>⚙️</span> truck specs</h3>
+                    <div class="params-grid">
+                        <div class="input-item">
+                            <label>weight (kg)</label>
+                            <input type="number" id="ex5-weight" value="40000">
+                        </div>
+                        <div class="input-item">
+                            <label>height (cm)</label>
+                            <input type="number" id="ex5-height" value="450">
+                        </div>
+                        <div class="input-item">
+                            <label>width (cm)</label>
+                            <input type="number" id="ex5-width" value="255">
+                        </div>
+                        <div class="input-item">
+                            <label>length (cm)</label>
+                            <input type="number" id="ex5-length" value="1800">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-run" onclick="runTruckRoute()">calculate truck route</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex5-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex5-code')">js snippet</button>
+                    </div>
+                    <div id="ex5-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex5-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex5-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.calculateRoute(
+  barcelona, madrid, {
+    vehicleType: 'truck',
+    truckWeight: 40000,
+    truckHeight: 450,
+    truckWidth: 255,
+    truckLength: 1800
+  }
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example 6: Distance Only -->
+        <section id="ex-distance" class="example-card">
+            <div class="card-header">
+                <div class="badge-list">
+                    <span class="badge badge-case">fast</span>
+                    <span class="badge badge-api">getDistanceTime()</span>
+                </div>
+                <h2>distance & time only</h2>
+            </div>
+            <div class="card-body">
+                <p>fast distance/time calculation without route geometry.</p>
+
+                <button class="btn-run" onclick="runDistanceOnly()">get distance & time</button>
+
+                <div class="tab-section">
+                    <div class="tab-nav">
+                        <button class="tab-link active" onclick="setTab(this, 'ex6-res')">api result</button>
+                        <button class="tab-link" onclick="setTab(this, 'ex6-code')">js snippet</button>
+                    </div>
+                    <div id="ex6-res" class="tab-pane active">
+                        <div class="code-wrap">
+                            <pre id="ex6-out" class="res">// result...</pre>
+                        </div>
+                    </div>
+                    <div id="ex6-code" class="tab-pane">
+                        <div class="code-wrap">
+                            <pre>const result = await service.getDistanceTime(
+  barcelona,
+  madrid
+);</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../../dist/index.min.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const madrid = { lat: 40.4168, lng: -3.7038 };
+        const zaragoza = { lat: 41.6488, lng: -0.8891 };
+        const valencia = { lat: 39.4699, lng: -0.3763 };
+
+        function getService() {
+            if (!routingService && CercaliaSDK.config.cercalia) {
+                routingService = new CercaliaSDK.RoutingService(CercaliaSDK.config.cercalia);
+            }
+            return routingService;
+        }
+
+        const originalUpdateConfig = updateConfig;
+        updateConfig = function () {
+            originalUpdateConfig();
+            routingService = new CercaliaSDK.RoutingService(CercaliaSDK.config.cercalia);
+        };
+
+        function formatRouteMetrics(result) {
+            const distKm = (result.distance / 1000).toFixed(2);
+            const durationMin = Math.round(result.duration / 60);
+            const hours = Math.floor(durationMin / 60);
+            const mins = durationMin % 60;
+            return { distanceKm: distKm, duration: `${hours}h ${mins}m`, raw: result };
+        }
+
+        async function runSimpleRoute() {
+            try {
+                const service = getService();
+                const origin = { lat: parseFloat(document.getElementById('ex1-origin-lat').value), lng: parseFloat(document.getElementById('ex1-origin-lng').value) };
+                const dest = { lat: parseFloat(document.getElementById('ex1-dest-lat').value), lng: parseFloat(document.getElementById('ex1-dest-lng').value) };
+                const result = await service.calculateRoute(origin, dest);
+                log('ex1-out', formatRouteMetrics(result));
+            } catch (e) { log('ex1-out', 'error: ' + e.message); }
+        }
+
+        async function runWaypointsRoute() {
+            try {
+                const service = getService();
+                const wp1 = { lat: parseFloat(document.getElementById('ex2-wp1-lat').value), lng: parseFloat(document.getElementById('ex2-wp1-lng').value) };
+                const wp2 = { lat: parseFloat(document.getElementById('ex2-wp2-lat').value), lng: parseFloat(document.getElementById('ex2-wp2-lng').value) };
+                const result = await service.calculateRoute(barcelona, madrid, { waypoints: [wp1, wp2] });
+                log('ex2-out', formatRouteMetrics(result));
+            } catch (e) { log('ex2-out', 'error: ' + e.message); }
+        }
+
+        async function runTollsRoute() {
+            try {
+                const service = getService();
+                const withTolls = await service.calculateRoute(barcelona, madrid, { avoidTolls: false });
+                const withoutTolls = await service.calculateRoute(barcelona, madrid, { avoidTolls: true });
+                log('ex3-out', { withTolls: formatRouteMetrics(withTolls), withoutTolls: formatRouteMetrics(withoutTolls) });
+            } catch (e) { log('ex3-out', 'error: ' + e.message); }
+        }
+
+        async function runTrafficRoute() {
+            try {
+                const service = getService();
+                const result = await service.calculateRoute(barcelona, madrid, { weight: 'realtime' });
+                log('ex4-out', formatRouteMetrics(result));
+            } catch (e) { log('ex4-out', 'error: ' + e.message); }
+        }
+
+        async function runTruckRoute() {
+            try {
+                const service = getService();
+                const result = await service.calculateRoute(barcelona, madrid, {
+                    vehicleType: 'truck',
+                    truckWeight: parseInt(document.getElementById('ex5-weight').value),
+                    truckHeight: parseInt(document.getElementById('ex5-height').value),
+                    truckWidth: parseInt(document.getElementById('ex5-width').value),
+                    truckLength: parseInt(document.getElementById('ex5-length').value)
+                });
+                log('ex5-out', formatRouteMetrics(result));
+            } catch (e) { log('ex5-out', 'error: ' + e.message); }
+        }
+
+        async function runDistanceOnly() {
+            try {
+                const service = getService();
+                const result = await service.getDistanceTime(barcelona, madrid);
+                log('ex6-out', formatRouteMetrics(result));
+            } catch (e) { log('ex6-out', 'error: ' + e.message); }
+        }
+    </script>
+</body>
+
+</html>
